@@ -252,7 +252,7 @@ async function showArchive(){
  ;[archive,runs]=await Promise.all([api('incidents'),api('runs')])
  if(page!=='archive')return
  view.innerHTML=`<div class="tools"><input id="find" placeholder="Search service, incident ID or finding" aria-label="Search archive"><select id="filter" aria-label="Incident state"><option value="">All incidents</option><option>Resolved</option><option>Open</option></select></div>
- <section class="panel gap">${title('archive','Investigation history',`<small>${archive.length} incidents</small>`)}<div id="records"></div></section>
+ <section class="panel gap">${title('archive','Investigation history',`<small>${archive.length} incident${archive.length===1?"":"s"}</small>`)}<div id="records"></div></section>
  <section class="panel gap">${title('pulse','Workload benchmarks','<small>Last 100 runs</small>')}<div class="overflow"><table><thead><tr>${['Start UTC','Run','Orders','Clients','Passed','Failed','Timeouts','Req/s','P50 ms','P95 ms','Complete'].map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${runs.map(r=>`<tr>${[time(r.Start),r.Kind,r.Total,r.Clients,r.Success,r.Failed,r.Timeouts,num(r.Throughput),num(r.Median),num(r.P95),r.Complete+'/'+r.Total].map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`
  $('#find').oninput=$('#filter').onchange=records;records()
 }
@@ -262,4 +262,3 @@ function records(){
 }
 window.addEventListener('hashchange',navigate)
 navigate();refresh();setInterval(refresh,1000)
-
