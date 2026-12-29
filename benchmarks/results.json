@@ -1,0 +1,353 @@
+{
+  "product": "FaultAtlas 1.0.0",
+  "peak_sampled_rss_mib": 89.28125,
+  "rss_samples": 149,
+  "evaluation": {
+    "correct": 4,
+    "incorrect": 0,
+    "ambiguous": 1,
+    "insufficient": 0
+  },
+  "cases": [
+    {
+      "scenario": "baseline",
+      "intensity": 0,
+      "workload": {
+        "Total": 500,
+        "Clients": 20,
+        "Rate": 80,
+        "Timeout": 1600,
+        "Seed": 41,
+        "Start": 1798563344482108,
+        "End": 1798563350765461,
+        "Kind": "Traffic",
+        "Attempted": 500,
+        "Success": 500,
+        "Failed": 0,
+        "Timeouts": 0,
+        "Collected": 500,
+        "Complete": 500,
+        "Throughput": 79.57536041272238,
+        "Median": 15.317261,
+        "P95": 43.840936
+      },
+      "audit": {
+        "traces": 500,
+        "linked": 500,
+        "spans": 3500
+      }
+    },
+    {
+      "scenario": "latency",
+      "intensity": 210,
+      "workload": {
+        "Total": 30,
+        "Clients": 8,
+        "Rate": 18,
+        "Timeout": 1600,
+        "Seed": 41,
+        "Start": 1798563351419165,
+        "End": 1798563353315495,
+        "Kind": "Traffic",
+        "Attempted": 30,
+        "Success": 30,
+        "Failed": 0,
+        "Timeouts": 0,
+        "Collected": 30,
+        "Complete": 30,
+        "Throughput": 15.82003132366202,
+        "Median": 223.592369,
+        "P95": 229.893091
+      },
+      "audit": {
+        "traces": 30,
+        "linked": 30,
+        "spans": 210
+      },
+      "detection_ms": 1039.601,
+      "candidates": [
+        "inventory"
+      ],
+      "expected": [
+        "inventory"
+      ],
+      "outcome": "correct",
+      "verification_ms": 1125.662,
+      "verified": 12,
+      "recovery": {
+        "Total": 12,
+        "Clients": 3,
+        "Rate": 12,
+        "Timeout": 1500,
+        "Seed": 17,
+        "Start": 1798563354110405,
+        "End": 1798563355130723,
+        "Kind": "Recovery",
+        "Attempted": 12,
+        "Success": 12,
+        "Failed": 0,
+        "Timeouts": 0,
+        "Collected": 12,
+        "Complete": 12,
+        "Throughput": 11.761050732272421,
+        "Median": 13.768685,
+        "P95": 18.728219
+      },
+      "recovery_audit": {
+        "traces": 12,
+        "linked": 12,
+        "spans": 84
+      }
+    },
+    {
+      "scenario": "failure",
+      "intensity": 100,
+      "workload": {
+        "Total": 30,
+        "Clients": 8,
+        "Rate": 18,
+        "Timeout": 1600,
+        "Seed": 41,
+        "Start": 1798563355301957,
+        "End": 1798563356999989,
+        "Kind": "Traffic",
+        "Attempted": 30,
+        "Success": 0,
+        "Failed": 30,
+        "Timeouts": 0,
+        "Collected": 30,
+        "Complete": 30,
+        "Throughput": 17.66753237575308,
+        "Median": 8.761514,
+        "P95": 17.44494
+      },
+      "audit": {
+        "traces": 30,
+        "linked": 30,
+        "spans": 210
+      },
+      "detection_ms": 657.179,
+      "candidates": [
+        "payment"
+      ],
+      "expected": [
+        "payment"
+      ],
+      "outcome": "correct",
+      "verification_ms": 1113.608,
+      "verified": 12,
+      "recovery": {
+        "Total": 12,
+        "Clients": 3,
+        "Rate": 12,
+        "Timeout": 1500,
+        "Seed": 17,
+        "Start": 1798563357577346,
+        "End": 1798563358595456,
+        "Kind": "Recovery",
+        "Attempted": 12,
+        "Success": 12,
+        "Failed": 0,
+        "Timeouts": 0,
+        "Collected": 12,
+        "Complete": 12,
+        "Throughput": 11.786545658131244,
+        "Median": 13.328095,
+        "P95": 17.26505
+      },
+      "recovery_audit": {
+        "traces": 12,
+        "linked": 12,
+        "spans": 84
+      }
+    },
+    {
+      "scenario": "offline",
+      "intensity": 0,
+      "workload": {
+        "Total": 30,
+        "Clients": 8,
+        "Rate": 18,
+        "Timeout": 1600,
+        "Seed": 41,
+        "Start": 1798563358863796,
+        "End": 1798563360541247,
+        "Kind": "Traffic",
+        "Attempted": 30,
+        "Success": 0,
+        "Failed": 30,
+        "Timeouts": 0,
+        "Collected": 30,
+        "Complete": 0,
+        "Throughput": 17.88427799083252,
+        "Median": 8.974452,
+        "P95": 16.995593
+      },
+      "audit": {
+        "traces": 30,
+        "linked": 0,
+        "spans": 180
+      },
+      "detection_ms": 594.619,
+      "candidates": [
+        "payment"
+      ],
+      "expected": [
+        "payment"
+      ],
+      "outcome": "correct",
+      "verification_ms": 1108.973,
+      "verified": 12,
+      "recovery": {
+        "Total": 12,
+        "Clients": 3,
+        "Rate": 12,
+        "Timeout": 1500,
+        "Seed": 17,
+        "Start": 1798563361053082,
+        "End": 1798563362073837,
+        "Kind": "Recovery",
+        "Attempted": 12,
+        "Success": 12,
+        "Failed": 0,
+        "Timeouts": 0,
+        "Collected": 12,
+        "Complete": 12,
+        "Throughput": 11.756015651175504,
+        "Median": 13.807165,
+        "P95": 20.465859
+      },
+      "recovery_audit": {
+        "traces": 12,
+        "linked": 12,
+        "spans": 84
+      }
+    },
+    {
+      "scenario": "timeout",
+      "intensity": 680,
+      "workload": {
+        "Total": 30,
+        "Clients": 8,
+        "Rate": 18,
+        "Timeout": 1600,
+        "Seed": 41,
+        "Start": 1798563362177139,
+        "End": 1798563364247296,
+        "Kind": "Traffic",
+        "Attempted": 30,
+        "Success": 0,
+        "Failed": 30,
+        "Timeouts": 30,
+        "Collected": 30,
+        "Complete": 30,
+        "Throughput": 14.491654497702347,
+        "Median": 403.22202,
+        "P95": 407.353747
+      },
+      "audit": {
+        "traces": 30,
+        "linked": 30,
+        "spans": 150
+      },
+      "detection_ms": 1281.518,
+      "candidates": [
+        "inventory"
+      ],
+      "expected": [
+        "inventory"
+      ],
+      "outcome": "correct",
+      "verification_ms": 1105.407,
+      "verified": 12,
+      "recovery": {
+        "Total": 12,
+        "Clients": 3,
+        "Rate": 12,
+        "Timeout": 1500,
+        "Seed": 17,
+        "Start": 1798563365001029,
+        "End": 1798563366019876,
+        "Kind": "Recovery",
+        "Attempted": 12,
+        "Success": 12,
+        "Failed": 0,
+        "Timeouts": 0,
+        "Collected": 12,
+        "Complete": 12,
+        "Throughput": 11.778031223560774,
+        "Median": 14.978782,
+        "P95": 26.070657
+      },
+      "recovery_audit": {
+        "traces": 12,
+        "linked": 12,
+        "spans": 84
+      }
+    },
+    {
+      "scenario": "compound",
+      "intensity": 210,
+      "workload": {
+        "Total": 30,
+        "Clients": 8,
+        "Rate": 18,
+        "Timeout": 1600,
+        "Seed": 41,
+        "Start": 1798563366174458,
+        "End": 1798563368063444,
+        "Kind": "Traffic",
+        "Attempted": 30,
+        "Success": 0,
+        "Failed": 30,
+        "Timeouts": 0,
+        "Collected": 30,
+        "Complete": 30,
+        "Throughput": 15.881536443361677,
+        "Median": 219.309015,
+        "P95": 222.618511
+      },
+      "audit": {
+        "traces": 30,
+        "linked": 30,
+        "spans": 210
+      },
+      "detection_ms": 784.462,
+      "candidates": [
+        "inventory",
+        "payment"
+      ],
+      "expected": [
+        "inventory",
+        "payment"
+      ],
+      "outcome": "ambiguous",
+      "verification_ms": 1100.022,
+      "verified": 12,
+      "recovery": {
+        "Total": 12,
+        "Clients": 3,
+        "Rate": 12,
+        "Timeout": 1500,
+        "Seed": 17,
+        "Start": 1798563368505017,
+        "End": 1798563369521762,
+        "Kind": "Recovery",
+        "Attempted": 12,
+        "Success": 12,
+        "Failed": 0,
+        "Timeouts": 0,
+        "Collected": 12,
+        "Complete": 12,
+        "Throughput": 11.802369325642122,
+        "Median": 13.943231,
+        "P95": 21.626726
+      },
+      "recovery_audit": {
+        "traces": 12,
+        "linked": 12,
+        "spans": 84
+      }
+    }
+  ]
+}
