@@ -32,22 +32,22 @@ type child struct {
 }
 type plane struct {
 	sync.Mutex
-	ctx       context.Context
-	db        *store
-	urls      map[string]string
-	token     string
-	children  map[string]*child
-	limits    Thresholds
-	down      map[string]int
-	floor     int64
-	reference map[string]float64
-	stats     []Stats
-	edges     []Edge
-	trend     []Sample
-	incident  *Incident
-	run       *Run
-	fault     Fault
-	workers   sync.WaitGroup
+	ctx             context.Context
+	db              *store
+	urls            map[string]string
+	token           string
+	children        map[string]*child
+	limits          Thresholds
+	down            map[string]int
+	floor, nextTrim int64
+	reference       map[string]float64
+	stats           []Stats
+	edges           []Edge
+	trend           []Sample
+	incident        *Incident
+	run             *Run
+	fault           Fault
+	workers         sync.WaitGroup
 }
 type Sample struct {
 	Time  int64
@@ -181,6 +181,11 @@ func run(ctx context.Context, ports map[string]int, file string, limits Threshol
 	p := &plane{ctx: ctx, db: db, limits: limits, token: hex.EncodeToString(key), urls: map[string]string{}, children: map[string]*child{}, down: map[string]int{}, floor: now()}
 	if h := history[Incident](db, "incident", 1, 0); len(h) > 0 && h[0].Status != "Resolved" {
 		p.incident = &h[0]
+		if p.incident.Status == "Monitoring recovery" {
+			p.incident.transition("Insufficient evidence")
+			p.incident.event("Recovery interrupted by restart. Verify again.")
+			p.save("incident", p.incident.ID, p.incident)
+		}
 	}
 	if h := history[map[string]float64](db, "reference", 1, 0); len(h) > 0 {
 		p.reference = h[0]

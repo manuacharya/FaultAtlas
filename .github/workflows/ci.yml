@@ -1,0 +1,23 @@
+name: FaultAtlas
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CGO_ENABLED: '1'
+      GOMAXPROCS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go mod download && go mod verify
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test -skip '^TestProcesses$' ./...
+      - run: go build -o faultatlas .
+      - name: Loopback process smoke test
+        run: go test -count=1 -run '^TestProcesses$' -timeout 90s .

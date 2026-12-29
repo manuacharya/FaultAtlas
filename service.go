@@ -311,7 +311,7 @@ func (s *service) process(ctx context.Context, o Order) (int, string) {
 	if s.Name == "inventory" && o.Quantity > 10+o.SKU%7 {
 		return 409, "out_of_stock"
 	}
-	if s.Name == "payment" && o.Quantity*o.SKU > 150 {
+	if s.Name == "payment" && o.Quantity > 150/o.SKU {
 		return 402, "declined"
 	}
 	return 200, ""
@@ -351,7 +351,7 @@ func runService(ctx context.Context, role string) error {
 	}
 	x := &exporter{role, urls["control"], token, make(chan Record, 2048), atomic.Int64{}, make(chan struct{}), make(chan struct{})}
 	go x.loop()
-	provider := sdk.NewTracerProvider(sdk.WithSpanProcessor(x))
+	provider := sdk.NewTracerProvider(sdk.WithSampler(sdk.AlwaysSample()), sdk.WithSpanProcessor(x))
 	defer provider.Shutdown(context.Background())
 	s := service{tracer: provider.Tracer("faultatlas/" + role), targets: urls}
 	s.Name = role

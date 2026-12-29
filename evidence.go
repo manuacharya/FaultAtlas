@@ -32,6 +32,21 @@ func (t *Trace) link() {
 			t.MS = s.MS
 		}
 	}
+	// A successful checkout must contain both complete dependency branches.
+	// Checking this invariant also catches a lost client/server pair.
+	if t.Code == 200 {
+		seen := map[string]bool{}
+		for _, s := range t.Spans {
+			if s.Kind == "server" {
+				seen[s.Service] = true
+			}
+		}
+		for _, r := range roles {
+			if !seen[r] {
+				t.Missing = append(t.Missing, "absent "+r+" operation")
+			}
+		}
+	}
 	if t.Code == 0 {
 		t.Missing = append(t.Missing, "gateway response")
 		t.MS = float64(t.End-t.Start) / 1000

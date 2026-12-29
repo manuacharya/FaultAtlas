@@ -142,7 +142,8 @@ func (p *plane) observe() {
 	if len(p.trend) > 60 {
 		p.trend = p.trend[1:]
 	}
-	if at/500000%20 == 0 {
+	if at >= p.nextTrim {
+		p.nextTrim = at + 10e6
 		p.db.trim()
 	}
 	ts := p.db.traces(at-60e6, 240, "", "", false)
@@ -294,7 +295,7 @@ func (p *plane) start(w Workload, kind string) {
 				}
 			}
 		}
-		if kind == "Traffic" && good == r.Total && good >= p.limits.Minimum {
+		if kind == "Traffic" && p.incident == nil && good == r.Total && good >= p.limits.Minimum {
 			p.reference = baseline(matched)
 			p.save("reference", 1, p.reference)
 		}

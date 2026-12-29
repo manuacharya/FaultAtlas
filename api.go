@@ -88,11 +88,20 @@ func (p *plane) routes(assets http.Handler) http.Handler {
 		}
 		i := items[0]
 		traces := map[string]Trace{}
+		ids := map[string]bool{}
 		for _, ev := range i.Finding.Events {
-			if ev.Trace != "" {
-				if ts := p.db.traces(0, 1, ev.Trace, "", true); len(ts) > 0 {
-					traces[ev.Trace] = ts[0]
-				}
+			ids[ev.Trace] = true
+		}
+		for _, c := range i.Finding.Candidates {
+			ids[c.Trace] = true
+		}
+		delete(ids, "")
+		var expired []string
+		for id := range ids {
+			if ts := p.db.traces(0, 1, id, "", true); len(ts) > 0 {
+				traces[id] = ts[0]
+			} else {
+				expired = append(expired, id)
 			}
 		}
 		at := now()
@@ -101,7 +110,7 @@ func (p *plane) routes(assets http.Handler) http.Handler {
 			return
 		}
 		w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=FaultAtlas-%d.json", id))
-		respond(w, 200, map[string]any{"Product": "FaultAtlas " + version, "Exported": at, "Incident": i, "Evidence": traces, "Recommendation": "Clear faults, restore managed services and verify with fresh traffic."})
+		respond(w, 200, map[string]any{"Product": "FaultAtlas " + version, "Exported": at, "Incident": i, "Evidence": traces, "UnavailableTraces": expired, "Recommendation": "Clear faults, restore managed services and verify with fresh traffic."})
 	})
 	mux.HandleFunc("POST /api/{action}", func(w http.ResponseWriter, r *http.Request) {
 		p.Lock()

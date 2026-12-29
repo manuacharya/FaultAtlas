@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	sdk "go.opentelemetry.io/otel/sdk/trace"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -206,5 +207,42 @@ func TestProcesses(t *testing.T) {
 	var archive []Incident
 	if !get("incidents", &archive) || len(archive) != 3 || archive[0].Status != "Resolved" {
 		t.Fatal(archive)
+	}
+}
+
+func TestRemoteParentAndCancellation(t *testing.T) {
+	svc := service{targets: map[string]string{}}
+	svc.Name = "inventory"
+	collect := &exporter{name: "inventory", queue: make(chan Record, 1)}
+	provider := sdk.NewTracerProvider(sdk.WithSpanProcessor(collect))
+	svc.tracer = provider.Tracer("faultatlas/test")
+	svc.fault.Store(&injection{"latency", now() + 1e6, 300})
+	r := httptest.NewRequest("POST", "/orders", strings.NewReader(`{"SKU":5,"Quantity":1,"Ticket":2}`))
+	const tid = "4bf92f3577b34da6a3ce929d0e0e4736"
+	r.Header.Set("Traceparent", "00-"+tid+"-00f067aa0ba902b7-01")
+	ctx, cancel := context.WithCancel(r.Context())
+	cancel()
+	w := httptest.NewRecorder()
+	svc.orders(w, r.WithContext(ctx))
+	select {
+	case rec := <-collect.queue:
+		if rec.Span.Parent != "00f067aa0ba902b7" || rec.Span.Trace != tid || rec.Log.Error != "canceled" || w.Code != 499 {
+			t.Fatal(rec)
+		}
+	default:
+		t.Fatal("no telemetry")
+	}
+	m := httptest.NewRecorder()
+	metrics(m, []Stats{svc.snapshot()})
+	if !strings.Contains(m.Body.String(), `faultatlas_failed_total{service="inventory"} 1`) {
+		t.Fatal(m.Body)
+	}
+}
+
+func TestSuccessMissingBranch(t *testing.T) {
+	tr := Trace{Spans: []Span{{ID: "a", Service: "gateway", Kind: "server", Code: 200}}}
+	tr.link()
+	if len(tr.Missing) != 3 {
+		t.Fatal(tr)
 	}
 }
