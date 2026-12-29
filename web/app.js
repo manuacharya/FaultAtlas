@@ -64,7 +64,7 @@ function render(){
  let action=''
  if(page==='mission')action=`<a class="btn" href="#lab">${icon('lab')} Chaos Lab</a>`+btn('quick','play',running()?`Running ${state.Run.Attempted}/${state.Run.Total}`:'Run traffic','primary',running())
  if(page==='lab')action=btn('reset','reset','Emergency reset','danger')
- if(page==='investigation'&&state.Incident&&!ref)action=btn('verify','shield',busy()?'Verifying…':'Restore & verify','primary',running())
+ if(page==='investigation')action=link('archive','View archive')
  const sub={mission:'Live dependency map and gateway telemetry',lab:'Generate local orders and inject bounded service faults',traces:'Inspect request paths, timing and correlated logs',investigation:'Examine the evidence behind a detection',archive:'Review previous findings, recovery checks and traffic runs'}
  heading.innerHTML=`<div><h1>${pages[page]}</h1><p>${sub[page]}</p></div><div class="row">${action}</div>`
  if(page==='mission')mission()
@@ -97,8 +97,8 @@ function topology(){
  const bad=affected.includes(e.To)&&affected.includes(e.From)
  const color=bad?'#ff9569':'#58dcc2'
  const d=`M${x+38} ${y} C${(x+u)/2+15} ${y} ${(x+u)/2-15} ${v} ${u-44} ${v}`
- const mid=(x+u)/2,top=(y+v)/2-27
- paths+=`<g><title>${e.Count} calls · ${num(e.MS)} ms mean · ${num(e.Failed/e.Count*100)}% failures</title><path d="${d}" stroke="${color}" opacity=".38" stroke-width="2" fill="none"/><path class="route" d="${d}" stroke="${color}" stroke-width="2" stroke-dasharray="5 7" fill="none"/><path d="M${u-50} ${v-5}l9 5-9 5" fill="none" stroke="${color}" stroke-width="2"/><g transform="translate(${mid} ${top})"><rect x="-70" y="-13" width="140" height="24" rx="6" fill="#101e29" stroke="#2a414d"/><text class="edge" text-anchor="middle" y="3">${e.Count} req · ${num(e.MS)} ms</text><text y="46" text-anchor="middle" style="fill:${e.Failed?'var(--danger)':'#94acb8'}">${num(100*e.Failed/e.Count)}% err</text></g></g>`
+ const mid=(x+u)/2,top=(y+v)/2+(v>y?55:-55)
+ paths+=`<g><title>${e.Count} calls · ${num(e.MS)} ms mean · ${num(e.Failed/e.Count*100)}% failures</title><path d="${d}" stroke="${color}" opacity=".38" stroke-width="2" fill="none"/><path class="route" d="${d}" stroke="${color}" stroke-width="2" stroke-dasharray="5 7" fill="none"/><path d="M${u-50} ${v-5}l9 5-9 5" fill="none" stroke="${color}" stroke-width="2"/><g transform="translate(${mid} ${top})"><rect x="-70" y="-13" width="140" height="41" rx="6" fill="#101e29" stroke="#2a414d"/><text class="edge" text-anchor="middle" y="3">${e.Count} req · ${num(e.MS)} ms</text><text y="19" text-anchor="middle" style="fill:${e.Failed?'var(--danger)':'#94acb8'}">${num(100*e.Failed/e.Count)}% err</text></g></g>`
  }
  for(const s of state.Services){
  const [x,y]=points[s.Name],status=nodeStatus(s),color=status==='Healthy'?'#64e4c1':status==='Affected'?'#ffb56d':'#ff7881'
@@ -224,8 +224,8 @@ function waterfall(){
 }
 async function investigation(){
  let i=state.Incident
- if(ref||!i){
- if(!first)return
+ if((ref&&String(i?.ID)!==ref)||!i){
+ if(!first&&!document.querySelector('#view [data-do=verify]'))return
  const list=await api('incidents')
  if(page!=='investigation')return
  i=ref?list.find(it=>String(it.ID)===ref):list[0]

@@ -115,3 +115,5 @@ th{color:var(--muted);font-weight:400}
 @media(max-width:670px){#heading,.titlebar,footer,.row,.event,.legend,.tools{flex-wrap:wrap}h1{font-size:26px}nav{gap:20px}.signals{display:block}.chart+.chart{border-top:1px solid var(--line)}.chart svg.plot{height:35px}.map{overflow:auto;justify-content:start;min-height:255px}.map>svg{min-width:565px}.scenarios,.archive,.details{grid-template-columns:1fr}.log{grid-template-columns:1fr 1fr}.counts{grid-template-columns:repeat(2,1fr)}.pad{padding:15px}.span,.scale{min-width:590px}.tag{overflow-wrap:anywhere}.titlebar{padding:12px}.event .tag{display:none}}
 @media(prefers-reduced-motion:reduce){.map .route{animation:none}}
 .map .icon{width:28px;height:28px}
+.map text.edge{font-size:11px}
+.chart{display:flex;flex-direction:column;justify-content:center}
