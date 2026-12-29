@@ -273,7 +273,11 @@ func (s *service) call(ctx context.Context, to string, o Order) (int, string) {
 		s.Downstream++
 		s.Unlock()
 	}
-	end(span, code, res.Error)
+	reason := res.Error
+	if err == nil && (reason == "connection" || reason == "timeout") {
+		reason = "downstream_" + reason
+	}
+	end(span, code, reason)
 	return code, res.Error
 }
 func (s *service) process(ctx context.Context, o Order) (int, string) {
